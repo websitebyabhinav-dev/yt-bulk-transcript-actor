@@ -1,0 +1,97 @@
+{
+  "title": "YouTube Bulk Transcript & AI-Ready Data Extractor",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "videoUrls": {
+      "title": "YouTube video URLs or IDs",
+      "type": "array",
+      "description": "Add one or more standard YouTube watch, youtu.be, Shorts, embed, or live URLs, or raw 11-character video IDs.",
+      "editor": "stringList",
+      "prefill": [
+        "https://youtube.com"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "sectionCaption": "Videos",
+      "sectionDescription": "Provide the videos to process. Each successfully extracted transcript is emitted as one billable transcript event."
+    },
+    "preferredLanguages": {
+      "title": "Preferred transcript languages",
+      "type": "array",
+      "description": "Language codes to try in priority order. For each language, manually created captions are preferred over auto-generated captions. If none match, the first available caption track is used.",
+      "editor": "stringList",
+      "default": [
+        "en",
+        "hi",
+        "es"
+      ],
+      "prefill": [
+        "en",
+        "hi",
+        "es"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "sectionCaption": "Transcript language",
+      "sectionDescription": "Choose caption language and optional automatic translation."
+    },
+    "translateToLanguage": {
+      "title": "Translate transcript to",
+      "type": "string",
+      "description": "Optional target language code, such as en. Translation is applied only when YouTube supports it for the selected caption track; otherwise the original transcript is returned.",
+      "editor": "textfield",
+      "default": "",
+      "sectionCaption": "Transcript language"
+    },
+    "outputFormat": {
+      "title": "Output format",
+      "type": "string",
+      "description": "Choose a compact output for downstream systems or all available AI-ready transcript fields.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "clean_text_only",
+        "timestamped_segments",
+        "srt_format"
+      ],
+      "enumTitles": [
+        "All fields",
+        "Clean text only",
+        "Timestamped segments",
+        "SRT subtitles"
+      ],
+      "default": "all",
+      "sectionCaption": "Output"
+    },
+    "maxConcurrency": {
+      "title": "Maximum concurrent videos",
+      "type": "integer",
+      "description": "Maximum number of videos fetched simultaneously. Higher values can increase throughput but may lead to more rate limiting.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20,
+      "sectionCaption": "Performance"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Apify Proxy is recommended for bulk workloads. A new proxy session is requested for each retry.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ]
+      },
+      "sectionCaption": "Network"
+    }
+  },
+  "required": [
+    "videoUrls"
+  ]
+}
