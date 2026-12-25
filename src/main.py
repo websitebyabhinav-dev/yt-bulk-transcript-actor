@@ -295,7 +295,8 @@ async def _fetch_with_retries(
         try:
             proxy_url: str | None = None
             if proxy_configuration is not None:
-                session_id = f"{uuid4().hex[:8]}-{video_id}-{attempt}"
+                safe_vid = re.sub(r"[^\w._~]", "_", video_id)
+                session_id = f"{uuid4().hex[:8]}_{safe_vid}_{attempt}"
                 proxy_url = await proxy_configuration.new_url(session_id=session_id)
             return await asyncio.to_thread(
                 _fetch_transcript_sync,

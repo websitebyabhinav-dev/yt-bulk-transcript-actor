@@ -9,7 +9,7 @@
       "description": "Add one or more standard YouTube watch, youtu.be, Shorts, embed, or live URLs, or raw 11-character video IDs.",
       "editor": "stringList",
       "prefill": [
-        "https://youtube.com"
+        "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
       ],
       "items": {
         "type": "string"
