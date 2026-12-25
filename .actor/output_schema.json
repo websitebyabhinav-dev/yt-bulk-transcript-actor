@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "YouTube Bulk Transcript Output",
+  "description": "Extracted YouTube transcripts, timestamped segments, RAG chunks, SRT subtitles, and video analytics.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Extracted Transcripts",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

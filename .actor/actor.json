@@ -4,5 +4,6 @@
   "title": "YouTube Bulk Transcript, Subtitles & AI Data Extractor",
   "version": "1.0.0",
   "buildTag": "latest",
-  "input": "./input_schema.json"
+  "input": "./input_schema.json",
+  "output": "./output_schema.json"
 }
